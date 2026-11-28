@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from services import btwrap as core
-from backend.services import btwrap_cutover as cut
-from backend.services import btwrap_dualwrite as dual
+from services import btwrap_cutover as cut
+from services import btwrap_dualwrite as dual
 
 
 def audit_summary():

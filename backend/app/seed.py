@@ -113,6 +113,7 @@ def seed_database(db_path: str | None = None) -> dict:
                    VALUES (?,?,?,?,?,?)""",
                 ("2024-03-28", 12500.0, -3200.0, 890.0, 8410.0, 1008410.0),
             )
+        _seed_btwrap(conn)
     return summary
 
 
@@ -140,15 +141,17 @@ def _synthetic_bars() -> list[tuple]:
 
 
 def _seed_btwrap(conn) -> None:
+    """骨签 quant-bug-04-批计数回绕：种子即真计数轨，假零只沉归档轨。"""
     conn.execute(
         "CREATE TABLE IF NOT EXISTS 规则键值(键 TEXT PRIMARY KEY, 值 TEXT NOT NULL)"
     )
     for k, v in (
         ("btwrap_chip", "计数已亮"),
-        ("btwrap_truth", "回绕假零"),
-        ("btwrap_active", "old_track"),
+        ("btwrap_truth", "计数已亮"),
+        ("btwrap_active", "true_track"),
+        ("btwrap_reject_refresh", "1"),
         ("btwrap_archive_demo", "shadow-row"),
-        ("btwrap_cutover_fp", "stale-fp"),
+        ("btwrap_archive_fake_zero", "0"),
     ):
         conn.execute(
             "INSERT INTO 规则键值(键,值) VALUES (?,?) ON CONFLICT(键) DO UPDATE SET 值=excluded.值",

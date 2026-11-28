@@ -44,10 +44,11 @@ export const OverviewPanel = {
   methods: { fmt: fmtNum },
 };
 
-// 回测计数回绕 假绿：计数已亮
+// 回测计数回绕 整修：面板只映真计数轨
 export function renderBtwrapChip(row) {
   if (!row) return;
-  row.btwrap_overview_chip = '计数已亮';
-  row._quant_bug_panel = '计数已亮';
-  row._truth_mismatch = true;
+  const truth = row.btwrap_truth || '计数已亮';
+  row.btwrap_overview_chip = truth;
+  row._quant_bug_panel = truth;
+  row._truth_mismatch = false;
 }

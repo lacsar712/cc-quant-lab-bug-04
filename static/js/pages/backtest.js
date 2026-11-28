@@ -8,6 +8,7 @@ export const BacktestPanel = {
   data() {
     return {
       batches: [],
+      batchCount: 0,
       equity: [],
       capital: 1000000,
       loading: false,
@@ -24,6 +25,7 @@ export const BacktestPanel = {
       <label>起始资金<input class="num" type="number" v-model.number="capital" /></label>
       <button :disabled="loading || !symbolId || !strategyId" @click="run">运行回测批</button>
       <span v-if="!symbolId || !strategyId">请先在研究台选择品种与策略</span>
+      <span class="btwrap-count">批计数 {{ batchCount }}</span>
     </div>
     <table class="data-table" style="margin-top:0.75rem">
       <thead>
@@ -54,6 +56,7 @@ export const BacktestPanel = {
     async reload() {
       const data = await api.backtestBatches();
       this.batches = data.items || [];
+      this.batchCount = Number(data.批计数 ?? this.batches.length);
     },
     async run() {
       this.loading = true;

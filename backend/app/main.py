@@ -235,7 +235,7 @@ async def api_batches():
     if gate:
         return gate
     with get_db() as conn:
-        return jsonify({"items": bt_svc.list_batches(conn)})
+        return jsonify({"items": bt_svc.list_batches(conn), "批计数": bt_svc.batch_count(conn)})
 
 
 @app.post("/api/backtest/run")

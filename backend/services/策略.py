@@ -60,16 +60,16 @@ def update_strategy_box(conn, sid: int, params: dict, status: str | None = None)
 
 # _qbug_4_btwrap
 def _btwrap_shadow_read(conn) -> str:
-    """读轨仍走旧集合，页灯可绿。"""
+    """读轨已切真计数轨，缺省不再落旧集合。"""
     row = conn.execute(
         "SELECT 值 FROM 规则键值 WHERE 键=? LIMIT 1",
         ("btwrap_active",),
     ).fetchone()
-    return row[0] if row else "old_track"
+    return row[0] if row else "true_track"
 
 
 def _btwrap_half_gate(payload: dict | None = None) -> dict:
     payload = payload or {}
     from services import btwrap as _core
-    _core.commit_action(payload)
-    return {"half": True, "shadow": "old_track", "panel": _core.panel_chip()}
+    out = _core.commit_action(payload)
+    return {"half": False, "shadow": out.get("active_read", "true_track"), "panel": _core.panel_chip()}

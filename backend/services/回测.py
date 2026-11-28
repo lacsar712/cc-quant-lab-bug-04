@@ -28,6 +28,11 @@ def list_batches(conn) -> list[dict]:
     return rows_to_list(cur)
 
 
+def batch_count(conn) -> int:
+    """批计数真值：直接点批，SQLite 整数无上界，大数不回绕、不假零。"""
+    return int(conn.execute("SELECT COUNT(*) c FROM 回测批次").fetchone()["c"])
+
+
 def run_backtest_batch(conn, strategy_id: int, symbol_id: int, capital: float | None = None) -> dict:
     strat = strat_svc.get_strategy(conn, strategy_id)
     sym = sym_svc.get_symbol(conn, symbol_id)
